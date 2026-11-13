@@ -2,16 +2,17 @@
 
 Wiki del desarrollo de una interfaz gráfica que procesa hasta **10 imágenes de gran formato** (más de 2000 px de ancho y alto) en paralelo, aplicando transformaciones implementadas en C.
 
-> Estado: **Etapa 1 en curso** (4 transformaciones). Las secciones marcadas con ⏳ se completarán con capturas y datos del benchmark.
+> Estado: **Etapa 1 (4 transformaciones)**. Benchmark de 3 equipos incluido; faltan especificaciones de hardware y video.
 
 ## Contenido
 
-1. [Descripción general](Descripcion-general)
-2. [Transformaciones (Etapa 1)](Transformaciones)
-3. [Funciones principales](Funciones)
-4. [Resultados y benchmark](Resultados) ⏳
-5. [Conclusiones](Conclusiones) ⏳
-6. Video demostrativo (máx. 3 min) ⏳
+1. [Equipo Irgin](Equipo)
+2. [Descripción general](Descripcion-general)
+3. [Transformaciones (Etapa 1)](Transformaciones)
+4. [Funciones principales](Funciones)
+5. [Resultados y benchmark](Resultados)
+6. [Conclusiones](Conclusiones)
+7. Video demostrativo (máx. 3 min) ⏳
 
 ## Cronograma de avances
 
