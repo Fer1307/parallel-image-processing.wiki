@@ -13,9 +13,9 @@ Comparación del procesamiento de 10 imágenes BMP de gran formato (más de 2000
 
 | Equipo | Sistema / terminal | Procesador | RAM |
 |---|---|---|---|
-| Equipo 1 | macOS (MacBook Air), terminal zsh en VS Code | ⏳ | ⏳ |
-| Equipo 2 | Windows, terminal MSYS2 UCRT64 | ⏳ | ⏳ |
-| Equipo 3 | Windows, PowerShell | ⏳ | ⏳ |
+| Equipo 1 | macOS (MacBook Air), terminal zsh en VS Code | M1 | 8 |
+| Equipo 2 | Windows, terminal MSYS2 UCRT64 | I7 ultra | 24 |
+| Equipo 3 | Windows, PowerShell | i5 13450hx | 16 |
 
 ## Resultados
 
