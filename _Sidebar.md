@@ -1,7 +1,7 @@
 **Procesamiento paralelo de imágenes BMP**
 
 - [Inicio](Home)
-- [Equipo Irgin](Equipo)
+- [Equipo Origin](Equipo)
 - [Descripción general](Descripcion-general)
 - [Transformaciones](Transformaciones)
 - [Funciones](Funciones)
