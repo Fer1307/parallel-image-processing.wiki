@@ -1,4 +1,4 @@
-# Equipo Irgin
+# Equipo Origin
 
 Equipo de desarrollo del proyecto de procesamiento paralelo de imágenes BMP.
 Tecnológico de Monterrey, Campus Puebla · Ingeniería en Robótica y Sistemas Digitales · Diseño de Sistemas Embebidos Avanzados (TE2004B)
