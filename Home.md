@@ -6,7 +6,7 @@ Wiki del desarrollo de una interfaz gráfica que procesa hasta **10 imágenes de
 
 ## Contenido
 
-1. [Equipo Irgin](Equipo)
+1. [Equipo Origin](Equipo)
 2. [Descripción general](Descripcion-general)
 3. [Transformaciones (Etapa 1)](Transformaciones)
 4. [Funciones principales](Funciones)
