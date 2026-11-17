@@ -1,4 +1,4 @@
-# Transformaciones (Etapa 1)
+![alt](url)# Transformaciones (Etapa 1)
 
 Las cuatro transformaciones operan sobre el arreglo de píxeles en memoria. Las de escala de grises comparten una misma conversión por píxel.
 
@@ -45,7 +45,7 @@ La versión entera usa 77 + 150 + 29 = 256, por lo que el desplazamiento de 8 bi
 ## 4. `inv_ver_bn`: inversión vertical a escala de grises
 
 **Descripción:** inversión vertical con salida en escala de grises.
-
+![alt](url)
 **Proceso:**
 1. Convertir cada píxel a gris.
 2. Ejecutar la inversión vertical sobre el resultado.
