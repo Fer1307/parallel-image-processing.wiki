@@ -12,7 +12,7 @@ Wiki del desarrollo de una interfaz gráfica que procesa hasta **10 imágenes de
 4. [Funciones principales](Funciones)
 5. [Resultados y benchmark](Resultados)
 6. [Conclusiones](Conclusiones)
-7. Video demostrativo (máx. 3 min) ⏳
+7. Video demostrativo (máx. 3 min) 
 
 ## Cronograma de avances
 
@@ -30,7 +30,7 @@ Wiki del desarrollo de una interfaz gráfica que procesa hasta **10 imágenes de
 | 1 | `inv_hor_bn` | Inversión horizontal a escala de grises |
 | 1 | `inv_ver_color` | Inversión vertical a color |
 | 1 | `inv_ver_bn` | Inversión vertical a escala de grises |
-| 2 | `blur_color` | Desenfoque a color con kernel definido ⏳ |
-| 2 | `blur_bn` | Desenfoque a escala de grises con kernel definido ⏳ |
-| 2 | Bordes en X | Detección de bordes, derivada parcial respecto a x ⏳ |
-| 2 | Bordes en Y | Detección de bordes, derivada parcial respecto a y ⏳ |
+| 2 | `blur_color` | Desenfoque a color con kernel definido  |
+| 2 | `blur_bn` | Desenfoque a escala de grises con kernel definido  |
+| 2 | Bordes en X | Detección de bordes, derivada parcial respecto a x |
+| 2 | Bordes en Y | Detección de bordes, derivada parcial respecto a y  |
