@@ -32,3 +32,4 @@ Los tiempos de ejecución, la aceleración y la eficiencia se presentan en la p�
 | Sistema operativo | Windows 11 | Windows 11 | macOS |
 | Compilador utilizado | MinGW-w64 GCC con -fopenmp | MinGW-w64 GCC con -fopenmp | GCC / Clang con -fopenmp |
 
+hola
