@@ -8,5 +8,4 @@
 - Las transformaciones de la Etapa 1 hacen poco cálculo por píxel, por lo que el rendimiento probablemente esté limitado por memoria y disco más que por el procesador. Esto se debe verificar con mediciones adicionales.
 - Las cuatro transformaciones comparten estructura (recorrido del arreglo de píxeles, con la conversión a gris como paso adicional), lo que simplificó su implementación y su paralelización por tarea.
 
-## Siguientes pasos
 
