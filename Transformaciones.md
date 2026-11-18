@@ -148,8 +148,9 @@ long index = (i * ancho) + x;
 La inversión se consigue recorriendo `x` desde `ancho - 1` hasta cero.
 
 ## 5. Inversión horizontal en escala de grises — `inv_hor_bn`
+<img width="1400" height="591" alt="inv_hor_bn" src="https://github.com/user-attachments/assets/037a8c24-ff22-449c-af2f-d275ed1f10fa" />
 
-![Figura 3 Inversión horizontal en escala de grises](img/inv_hor_bn.png)
+
 
 *Figura 3. Inversión horizontal en escala de grises.*
 
@@ -174,8 +175,9 @@ La inversión se consigue recorriendo `x` desde `ancho - 1` hasta cero.
 Esta función reduce la cantidad de memoria utilizada para almacenar los píxeles porque trabaja con un único arreglo de intensidades.
 
 ## 6. Inversión vertical a color — `inv_ver_color`
+<img width="1400" height="591" alt="inv_ver_color" src="https://github.com/user-attachments/assets/4d40af7c-78ee-4753-94d4-3a9fadba2c07" />
 
-![Figura 4 Resultado de inv_ver_color](img/inv_ver_color.png)
+
 
 *Figura 4. Resultado de inv_ver_color.*
 
@@ -214,8 +216,9 @@ for (long i = alto - 1; i >= 0; i--) {
 ```
 
 ## 7. Inversión vertical en escala de grises — `inv_ver_bn`
+<img width="1400" height="591" alt="inv_ver_bn" src="https://github.com/user-attachments/assets/834d629d-c09e-44c9-9962-f553565c84a6" />
 
-![Figura 5 Resultado de inv_ver_bn](img/inv_ver_bn.png)
+
 
 *Figura 5. Resultado de inv_ver_bn.*
 
@@ -323,7 +326,8 @@ Esta implementación reduce el número de operaciones por canal durante el desen
 
 ## 10. Detección de bordes en X — `bordes_x`
 
-![Figura 8 Detección de bordes en X](img/bordes_x.png)
+<img width="1400" height="591" alt="bordes_x" src="https://github.com/user-attachments/assets/6e995d1c-5e97-4c4c-b2dc-6785bc52874d" />
+
 
 *Figura 8. Detección de bordes en X.*
 
@@ -370,8 +374,9 @@ int diferencia = abs(derecha - izquierda) / 2;
 ```
 
 ## 11. Detección de bordes en Y — `bordes_y`
+<img width="1400" height="591" alt="bordes_y" src="https://github.com/user-attachments/assets/fd674e31-ee5f-43bc-be81-cbfe95755b42" />
 
-![Figura 9 Detección de bordes en Y](img/bordes_y.png)
+
 
 *Figura 9. Detección de bordes en Y.*
 
