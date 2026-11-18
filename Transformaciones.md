@@ -115,7 +115,8 @@ Al escribir la imagen, este mismo valor se coloca en los tres canales BGR para p
 
 ## 4. Inversión horizontal a color — `inv_hor_color`
 
-![Figura 2 Inversión horizontal a color](img/inv_hor_color.png)
+<img width="1400" height="591" alt="inv_hor_color" src="https://github.com/user-attachments/assets/417a624c-6778-4076-9291-5925c3a79b69" />
+
 
 *Figura 2. Inversión horizontal a color.*
 
