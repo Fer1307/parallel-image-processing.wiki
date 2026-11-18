@@ -4,10 +4,7 @@ El proyecto implementa ocho transformaciones de imágenes BMP utilizando el leng
 
 Cada función se encarga de leer la imagen original, reservar la memoria necesaria, procesar los píxeles, guardar el resultado y liberar la memoria utilizada.
 
-## Imagen original
-
-![Imagen original](img/original.png)
-
+![alt](url)
 *Figura 1. Imagen original utilizada como referencia para todas las transformaciones.*
 
 ## 1. Lectura de imágenes BMP
