@@ -327,7 +327,8 @@ Donde `W` es el ancho, `H` la altura y `K` el tamaño de la ventana del filtro.
 Esta implementación reduce el número de operaciones por canal durante el desenfoque, ya que trabaja con intensidades en lugar de calcular promedios independientes para R, G y B.
 
 ## 10. Detección de bordes en X — `bordes_x`
-<img width="2008" height="808" alt="x" src="https://github.com/user-attachments/assets/02e17926-a183-4175-89a6-0d02a9fcd17f" />
+<img width="1400" height="591" alt="bordes_x" src="https://github.com/user-attachments/assets/bf8d1cdb-c52d-4004-bc57-9470fd696a2c" />
+
 
 
 *Figura 8. Detección de bordes en X.*
