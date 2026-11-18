@@ -1,6 +1,5 @@
 # Funciones principales
 
-> ⚠️ Los nombres y firmas de esta tabla son una propuesta basada en las transformaciones del proyecto. Reemplazarlos por los reales del código antes de la entrega del 13 de noviembre.
 
 ## Librería de imágenes BMP
 
@@ -31,4 +30,3 @@ Las transformaciones modifican la imagen en su lugar (*in-place*). Esto evita re
 | `run_batch` | Lanza hasta 10 tareas en paralelo y espera a que terminen | `int run_batch(batch_t *batch)` |
 | `measure_time` | Devuelve el tiempo transcurrido con reloj de alta resolución | `double measure_time(void)` |
 
-⚠️ Confirmar si el paralelismo se implementa con OpenMP (`#pragma omp parallel for`) o con pthreads. Si se usa OpenMP, `run_batch` es un bucle paralelo; si se usa pthreads, es un arreglo de hilos con `pthread_join`.
