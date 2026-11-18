@@ -241,10 +241,11 @@ for (long i = alto - 1; i >= 0; i--) {
 7. Liberar la memoria.
 
 ## 8. Desenfoque a color — `blur_color`
+<img width="1400" height="591" alt="blur_color" src="https://github.com/user-attachments/assets/407fc6b1-d5bf-430d-8262-1523ae52162b" />
 
-![Figura 6 Desenfoque a color](img/blur_color.png)
 
-*Figura 6. Desenfoque a color.*
+
+*Figura 6. Desenfoque a color. kernel=101*
 
 ****Descripción:**** aplica un filtro de promedio para suavizar la imagen, conservando sus tres canales de color.
 
@@ -299,10 +300,11 @@ O(W \times H \times K)
 Donde `W` es el ancho, `H` la altura y `K` el tamaño de la ventana del filtro.
 
 ## 9. Desenfoque en escala de grises — `blur_bn`
+<img width="1400" height="591" alt="blur_bn" src="https://github.com/user-attachments/assets/80879bae-cf20-4273-be6e-0dfc0aac955f" />
 
-![Figura 7 Desenfoque en escala de grises](img/blur_bn.png)
 
-*Figura 7. Desenfoque en escala de grises.*
+
+*Figura 7. Desenfoque en escala de grises. kernerl=101*
 
 ****Descripción:**** aplica el mismo principio de desenfoque separable, pero primero convierte la imagen a escala de grises.
 
