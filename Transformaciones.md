@@ -3,8 +3,9 @@
 El proyecto implementa ocho transformaciones de imágenes BMP utilizando el lenguaje C. Estas funciones permiten realizar inversiones, conversiones a escala de grises, desenfoques y detección de bordes.
 
 Cada función se encarga de leer la imagen original, reservar la memoria necesaria, procesar los píxeles, guardar el resultado y liberar la memoria utilizada.
+<img width="1400" height="591" alt="original" src="https://github.com/user-attachments/assets/7df0853e-0b44-4488-aeb0-d4d7bfc21013" />
 
-![alt](url)
+
 *Figura 1. Imagen original utilizada como referencia para todas las transformaciones.*
 
 ## 1. Lectura de imágenes BMP
