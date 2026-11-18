@@ -27,7 +27,10 @@ Comparación del procesamiento de 10 imágenes BMP de gran formato (más de 2000
 | Eficiencia por hilo | 68.72 % | 59.55 % | 64.83 % |
 | Hilos (derivado) | 4 | 4 | 4 |
 | Tiempo ahorrado (s) | 167.106 | 159.383 | 157.915 |
-<img width="3492" height="1578" alt="bench" src="https://github.com/user-attachments/assets/6cc8e6c3-bb9e-46a0-bc21-9534b077eb3b" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/457d2a67-1248-460d-8349-f4599092ed23" width="650">
+</p>
+
 
 
 
