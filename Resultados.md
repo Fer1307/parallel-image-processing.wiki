@@ -19,7 +19,7 @@ Comparación del procesamiento de 10 imágenes BMP de gran formato (más de 2000
 
 ## Resultados
 
-| Métrica | Equipo 1 | Equipo 2 | Equipo 3 |
+| Métrica | intel 9 ultra | intel 7 ultra| intel 5  |
 |---|---|---|---|
 | Tiempo secuencial (s) | 262.652 | 274.720 | 257.045 |
 | Tiempo paralelo (s) | 95.546 | 115.337 | 99.130 |
