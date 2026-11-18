@@ -4,11 +4,6 @@ Wiki del desarrollo de una interfaz gráfica que procesa hasta **10 imágenes de
 
 ## Cronograma de avances
 
-| Fecha | Entregable |
-|---|---|
-| 13 de noviembre | Comparación de métricas de rendimiento con 4 transformaciones en paralelo. 10 imágenes de gran formato. Documentación en GitHub (códigos, imágenes, documentación de las funciones empleadas). |
-| 19 de noviembre | Comparación de métricas de rendimiento con 8 transformaciones en paralelo. 10 imágenes de gran formato. Documentación en GitHub. |
-| 23 de noviembre | Interfaz gráfica con los elementos operando al 60%. Más de la mitad de los elementos gráficos deben funcionar al ejecutar la aplicación en su versión alfa. |
 
 ## Transformaciones del proyecto
 
