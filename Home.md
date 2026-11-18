@@ -2,9 +2,6 @@
 
 Wiki del desarrollo de una interfaz gráfica que procesa hasta **10 imágenes de gran formato** (más de 2000 px de ancho y alto) en paralelo, aplicando transformaciones implementadas en C.
 
-## Cronograma de avances
-
-
 ## Transformaciones del proyecto
 
 | Etapa | Transformación | Descripción breve |
