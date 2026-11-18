@@ -13,7 +13,7 @@ Comparación del procesamiento de 10 imágenes BMP de gran formato (más de 2000
 
 | Equipo | Sistema / terminal | Procesador | RAM |
 |---|---|---|---|
-| Equipo 1 | macOS (MacBook Air), terminal zsh en VS Code | M1 | 8 |
+| Equipo 1 |  |  | |
 | Equipo 2 | Windows, terminal MSYS2 UCRT64 | I7 ultra | 24 |
 | Equipo 3 | Windows, PowerShell | i5 13450hx | 16 |
 
@@ -27,20 +27,9 @@ Comparación del procesamiento de 10 imágenes BMP de gran formato (más de 2000
 | Eficiencia por hilo | 68.72 % | 59.55 % | 64.83 % |
 | Hilos (derivado) | 4 | 4 | 4 |
 | Tiempo ahorrado (s) | 167.106 | 159.383 | 157.915 |
+<img width="3492" height="1578" alt="bench" src="https://github.com/user-attachments/assets/6cc8e6c3-bb9e-46a0-bc21-9534b077eb3b" />
 
-## Capturas
 
-**Equipo 1**
-
-![Benchmark equipo 1](img/benchmark-equipo1.jpg)
-
-**Equipo 2**
-
-![Benchmark equipo 2](img/benchmark-equipo2.jpg)
-
-**Equipo 3**
-
-![Benchmark equipo 3](img/benchmark-equipo3.jpg)
 
 ## Análisis
 
@@ -49,14 +38,3 @@ Comparación del procesamiento de 10 imágenes BMP de gran formato (más de 2000
 - **Diferencia en secuencial:** el Equipo 3 fue el más rápido en secuencial (257.0 s), pero en paralelo quedó detrás del Equipo 1. Esto indica que su ganancia al paralelizar fue menor, no que su procesador sea más lento.
 - **Speedup lejos del ideal:** con 4 hilos el máximo teórico es 4×. Los tres equipos quedaron entre 2.38× y 2.75×, es decir, entre 59.5 % y 68.7 % de eficiencia.
 - **Variación entre equipos:** el speedup varía 0.37× entre el mejor y el peor equipo (2.75× frente a 2.38×).
-
-### Posibles causas de la eficiencia por debajo del 100 %
-
-Estas son hipótesis; no se midieron en este benchmark.
-
-- **Acceso a disco:** cada tarea lee y escribe imágenes de varios MB, y el disco es compartido entre hilos.
-- **Ancho de banda de memoria:** las inversiones y la conversión a gris hacen muy poco cálculo por píxel, por lo que el tiempo lo domina el acceso a memoria, que no escala con el número de hilos.
-- **Desbalance de carga:** si las tareas se reparten por imagen o por transformación, un hilo puede terminar después que los demás.
-- **Núcleos físicos vs. hilos:** si el equipo tiene menos de 4 núcleos físicos libres, los hilos compiten por ellos.
-
-Para comprobarlas, bastaría repetir la prueba con 1, 2, 4 y 8 hilos, o medir por separado el tiempo de lectura/escritura y el de cómputo.
