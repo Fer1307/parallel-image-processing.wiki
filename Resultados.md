@@ -7,7 +7,7 @@ Comparación del procesamiento de 10 imágenes BMP de gran formato (más de 2000
 - El programa ejecuta primero la versión secuencial y luego la paralela, y al final imprime el resumen del benchmark.
 - **Speedup** = tiempo secuencial / tiempo paralelo.
 - **Eficiencia por hilo** = speedup / número de hilos. Con los valores obtenidos, el cociente da 4 en los tres equipos, por lo que la versión paralela usó **4 hilos**.
-- ⏳ Número de repeticiones por equipo: una sola corrida por equipo (confirmar).
+- Número de repeticiones por equipo: una sola corrida por equipo (confirmar).
 
 ## Equipos
 
