@@ -14,9 +14,3 @@ Tecnológico de Monterrey, Campus Puebla · Ingeniería en Robótica y Sistemas 
 ## Participación en el benchmark
 
 Cada integrante ejecutó la prueba en su propio equipo. Ver [Resultados](Resultados).
-
-| Equipo | Integrante | Sistema |
-|---|---|---|
-| Equipo 1 | ⏳ | macOS (MacBook Air) |
-| Equipo 2 | ⏳ | Windows, MSYS2 UCRT64 |
-| Equipo 3 | ⏳ | Windows, PowerShell |
