@@ -426,20 +426,3 @@ FILE *outputLog = fopen("output_log.txt", "a");
 
 Esto permite conservar los registros de distintas transformaciones sin sobrescribir los anteriores.
 
-## 13. Verificación de las transformaciones
-
-Para comprobar el funcionamiento del procesamiento se consideran las siguientes verificaciones:
-
-- Comprobar que se generen los archivos BMP correspondientes.
-
-- Verificar que las imágenes mantengan las dimensiones originales.
-
-- Revisar visualmente los resultados de las inversiones, los desenfoques y la detección de bordes.
-
-- Verificar la conversión a escala de grises.
-
-- Comprobar que se libere la memoria reservada después de cada operación.
-
-- Comparar los resultados de las ejecuciones secuenciales y paralelas.
-
-La implementación permite procesar diferentes imágenes mediante funciones independientes y posteriormente analizar el rendimiento obtenido al distribuir las operaciones entre varios hilos utilizando OpenMP.
