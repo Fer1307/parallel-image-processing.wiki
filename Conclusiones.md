@@ -10,8 +10,3 @@
 
 ## Siguientes pasos
 
-- Completar las especificaciones de hardware de los tres equipos.
-- Repetir la medición varias veces y reportar el promedio y la desviación.
-- Medir el tiempo con distinto número de hilos para ver dónde deja de escalar.
-- Agregar las 4 transformaciones restantes (desenfoques y detección de bordes) para la revisión del 19 de noviembre, y comparar con 8 transformaciones en paralelo.
-- Avanzar la interfaz gráfica hacia el 60 % de elementos funcionales para la revisión del 23 de noviembre.
