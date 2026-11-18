@@ -34,10 +34,3 @@ Comparación del procesamiento de 10 imágenes BMP de gran formato (más de 2000
 
 
 
-## Análisis
-
-- **Mejor equipo:** el Equipo 1 fue el más rápido en paralelo (95.5 s) y obtuvo el mayor speedup (2.75×) y la mayor eficiencia (68.7 %).
-- **Peor equipo:** el Equipo 2 fue el más lento en ambas versiones (274.7 s secuencial, 115.3 s paralelo) y tuvo el menor speedup (2.38×).
-- **Diferencia en secuencial:** el Equipo 3 fue el más rápido en secuencial (257.0 s), pero en paralelo quedó detrás del Equipo 1. Esto indica que su ganancia al paralelizar fue menor, no que su procesador sea más lento.
-- **Speedup lejos del ideal:** con 4 hilos el máximo teórico es 4×. Los tres equipos quedaron entre 2.38× y 2.75×, es decir, entre 59.5 % y 68.7 % de eficiencia.
-- **Variación entre equipos:** el speedup varía 0.37× entre el mejor y el peor equipo (2.75× frente a 2.38×).
