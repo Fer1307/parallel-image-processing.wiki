@@ -343,6 +343,53 @@ Utiliza dos arreglos dinámicos: uno para la imagen en escala de grises y otro p
 8. Liberar la memoria utilizada.
 
 La operación es:
+### Ubicación de los píxeles vecinos
+
+Las imágenes se almacenan en un **arreglo unidimensional**, fila tras fila. La posición de un píxel en la fila `i` y la columna `x` se calcula con:
+
+```c
+long index = (i * ancho) + x;
+```
+
+Por ejemplo, en una imagen de `ancho = 4` y `alto = 3`, los índices del arreglo quedan distribuidos así:
+
+| | x = 0 | x = 1 | x = 2 | x = 3 |
+|---|---|---|---|---|
+| **i = 0** | 0 | 1 | 2 | 3 |
+| **i = 1** | 4 | 5 | 6 | 7 |
+| **i = 2** | 8 | 9 | 10 | 11 |
+
+En este arreglo, los vecinos horizontales están en posiciones contiguas (`index ± 1`). En cambio, los vecinos verticales están separados por una fila completa, es decir, por `ancho` posiciones. Por ello, el código ubica los vecinos de la siguiente manera:
+
+```c
+int arriba = arr_in_bn[index - ancho];
+int abajo  = arr_in_bn[index + ancho];
+```
+
+Para el píxel con `index = 5` (fila 1, columna 1) y `ancho = 4`:
+
+- Vecino de arriba: `5 - 4 = 1`, ubicado en la fila 0 y la misma columna.
+- Vecino de abajo: `5 + 4 = 9`, ubicado en la fila 2 y la misma columna.
+
+Desplazarse `ancho` posiciones en el arreglo equivale a moverse una fila completa manteniendo la misma columna.
+
+### Píxeles de los extremos verticales
+
+Los píxeles de la primera y la última fila no tienen vecino superior o inferior, respectivamente. Por ejemplo, para `index = 2` y `ancho = 4`, el cálculo `index - ancho` da `-2`, una posición que no existe en el arreglo. Por ello, la detección solo se calcula en las filas intermedias:
+
+```c
+if (i > 0 && i < alto - 1) {
+    // calcular la diferencia
+} else {
+    arr_out[index] = 0;
+}
+```
+
+A los píxeles de los extremos se les asigna el valor cero.
+
+### Orden de las filas en el formato BMP
+
+El formato BMP almacena las filas de abajo hacia arriba: la fila 0 del archivo corresponde a la parte inferior de la imagen. Por lo tanto, en el código, el vecino llamado `arriba` es en realidad el vecino inferior en la imagen visible, y viceversa. Esto no modifica el resultado, ya que se utiliza el valor absoluto de la diferencia, que es el mismo en ambos sentidos.
 
 ```c
 int diferencia = abs(abajo - arriba) / 2;
