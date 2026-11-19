@@ -114,7 +114,6 @@ Finalmente, el Intel Core i5 registró el mayor tiempo paralelo, con 467.289 seg
 
 Estos resultados muestran que el equipo con el menor tiempo de ejecución no necesariamente presenta la mayor eficiencia de paralelización.
 
----
 
 ## Conclusión
 
