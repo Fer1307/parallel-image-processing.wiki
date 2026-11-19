@@ -5,7 +5,6 @@ El proyecto implementa ocho transformaciones de imágenes BMP utilizando el leng
 Cada función se encarga de leer la imagen original, reservar la memoria necesaria, procesar los píxeles, guardar el resultado y liberar la memoria utilizada.
 <img width="1400" height="591" alt="original" src="https://github.com/user-attachments/assets/7df0853e-0b44-4488-aeb0-d4d7bfc21013" />
 
-
 *Figura 1. Imagen original utilizada como referencia para todas las transformaciones.*
 
 ## 1. Lectura de imágenes BMP
@@ -19,11 +18,8 @@ A partir de esta cabecera se obtienen características como el ancho, alto, tama
 También se calcula el **padding**, que corresponde a los bytes de relleno necesarios para que cada fila ocupe un múltiplo de cuatro bytes.
 
 ```c
-
 int padding = (4 - ((ancho * 3) % 4)) % 4;
-
 long total_pixeles = ancho * alto;
-
 ```
 
 Estas operaciones permiten recorrer los píxeles y conservar la estructura de las imágenes BMP de 24 bits utilizadas en el proyecto.
@@ -34,30 +30,21 @@ Para almacenar los píxeles se utiliza `malloc()`, una función de la biblioteca
 
 La cantidad de memoria depende de las dimensiones de la imagen:
 
-\[
-
-N = ancho \times alto
-
-\]
+$$
+N = \text{ancho} \times \text{alto}
+$$
 
 ### Imágenes a color
 
 Para las inversiones a color se utilizan tres arreglos independientes, uno para cada canal:
 
 ```c
-
 unsigned char* arr_in_b =
-
-    (unsigned char*)malloc(total_pixeles * sizeof(unsigned char));
-
+    (unsigned char*)malloc(total_pixeles * sizeof(unsigned char));
 unsigned char* arr_in_g =
-
-    (unsigned char*)malloc(total_pixeles * sizeof(unsigned char));
-
+    (unsigned char*)malloc(total_pixeles * sizeof(unsigned char));
 unsigned char* arr_in_r =
-
-    (unsigned char*)malloc(total_pixeles * sizeof(unsigned char));
-
+    (unsigned char*)malloc(total_pixeles * sizeof(unsigned char));
 ```
 
 Cada arreglo almacena los valores correspondientes a uno de los canales B, G o R.
@@ -67,11 +54,8 @@ Cada arreglo almacena los valores correspondientes a uno de los canales B, G o R
 Para las inversiones en escala de grises se utiliza un solo arreglo:
 
 ```c
-
 unsigned char* arr_in_bn =
-
-    (unsigned char*)malloc(total_pixeles * sizeof(unsigned char));
-
+    (unsigned char*)malloc(total_pixeles * sizeof(unsigned char));
 ```
 
 Esto permite almacenar únicamente la intensidad de cada píxel, en lugar de mantener tres arreglos de color.
@@ -81,13 +65,9 @@ Esto permite almacenar únicamente la intensidad de cada píxel, en lugar de man
 Al finalizar cada transformación, se utiliza `free()` para liberar la memoria reservada.
 
 ```c
-
 free(arr_in_b);
-
 free(arr_in_g);
-
 free(arr_in_r);
-
 ```
 
 En las funciones de escala de grises únicamente se libera el arreglo correspondiente.
@@ -96,18 +76,14 @@ En las funciones de escala de grises únicamente se libera el arreglo correspond
 
 Las funciones que generan imágenes en escala de grises utilizan una combinación ponderada de los canales rojo, verde y azul.
 
-\[
-
+$$
 Y = 0.21R + 0.72G + 0.07B
-
-\]
+$$
 
 En el código:
 
 ```c
-
 pixel = (unsigned char)(0.21 * r + 0.72 * g + 0.07 * b);
-
 ```
 
 El resultado se almacena como un valor de intensidad entre 0 y 255.
@@ -118,12 +94,11 @@ Al escribir la imagen, este mismo valor se coloca en los tres canales BGR para p
 
 <img width="1400" height="591" alt="inv_hor_color" src="https://github.com/user-attachments/assets/417a624c-6778-4076-9291-5925c3a79b69" />
 
-
 *Figura 2. Inversión horizontal a color.*
 
-****Descripción:**** refleja la imagen horizontalmente, intercambiando las posiciones izquierda y derecha sin modificar los colores.
+**Descripción:** refleja la imagen horizontalmente, intercambiando las posiciones izquierda y derecha sin modificar los colores.
 
-****Proceso:****
+**Proceso:**
 
 1. Leer la cabecera y los píxeles de la imagen.
 
@@ -140,9 +115,7 @@ Al escribir la imagen, este mismo valor se coloca en los tres canales BGR para p
 El índice se calcula mediante:
 
 ```c
-
 long index = (i * ancho) + x;
-
 ```
 
 La inversión se consigue recorriendo `x` desde `ancho - 1` hasta cero.
@@ -150,13 +123,11 @@ La inversión se consigue recorriendo `x` desde `ancho - 1` hasta cero.
 ## 5. Inversión horizontal en escala de grises — `inv_hor_bn`
 <img width="1400" height="591" alt="inv_hor_bn" src="https://github.com/user-attachments/assets/037a8c24-ff22-449c-af2f-d275ed1f10fa" />
 
-
-
 *Figura 3. Inversión horizontal en escala de grises.*
 
-****Descripción:**** invierte horizontalmente la imagen y convierte sus colores a escala de grises.
+**Descripción:** invierte horizontalmente la imagen y convierte sus colores a escala de grises.
 
-****Proceso:****
+**Proceso:**
 
 1. Leer la imagen original.
 
@@ -177,13 +148,11 @@ Esta función reduce la cantidad de memoria utilizada para almacenar los píxele
 ## 6. Inversión vertical a color — `inv_ver_color`
 <img width="1400" height="591" alt="inv_ver_color" src="https://github.com/user-attachments/assets/4d40af7c-78ee-4753-94d4-3a9fadba2c07" />
 
-
-
 *Figura 4. Resultado de inv_ver_color.*
 
-****Descripción:**** escribe los píxeles recorriendo las filas desde la última hasta la primera. En la implementación actual también recorre cada fila de derecha a izquierda, por lo que invierte ambos ejes.
+**Descripción:** escribe los píxeles recorriendo las filas desde la última hasta la primera. En la implementación actual también recorre cada fila de derecha a izquierda, por lo que invierte ambos ejes.
 
-****Proceso:****
+**Proceso:**
 
 1. Leer la imagen.
 
@@ -202,29 +171,21 @@ Esta función reduce la cantidad de memoria utilizada para almacenar los píxele
 El recorrido utilizado es:
 
 ```c
-
 for (long i = alto - 1; i >= 0; i--) {
-
-    for (long x = ancho - 1; x >= 0; x--) {
-
-        long index = (i * ancho) + x;
-
-    }
-
+    for (long x = ancho - 1; x >= 0; x--) {
+        long index = (i * ancho) + x;
+    }
 }
-
 ```
 
 ## 7. Inversión vertical en escala de grises — `inv_ver_bn`
 <img width="1400" height="591" alt="inv_ver_bn" src="https://github.com/user-attachments/assets/834d629d-c09e-44c9-9962-f553565c84a6" />
 
-
-
 *Figura 5. Resultado de inv_ver_bn.*
 
-****Descripción:**** combina la conversión a escala de grises con la inversión de las posiciones de los píxeles. En la implementación actual se invierten tanto las filas como las columnas.
+**Descripción:** combina la conversión a escala de grises con la inversión de las posiciones de los píxeles. En la implementación actual se invierten tanto las filas como las columnas.
 
-****Proceso:****
+**Proceso:**
 
 1. Leer la imagen BMP.
 
@@ -243,35 +204,26 @@ for (long i = alto - 1; i >= 0; i--) {
 ## 8. Desenfoque a color — `blur_color`
 <img width="1400" height="591" alt="blur_color" src="https://github.com/user-attachments/assets/407fc6b1-d5bf-430d-8262-1523ae52162b" />
 
+*Figura 6. Desenfoque a color (`kernel_size` = 101).*
 
-
-*Figura 6. Desenfoque a color. kernel=101*
-
-****Descripción:**** aplica un filtro de promedio para suavizar la imagen, conservando sus tres canales de color.
+**Descripción:** aplica un filtro de promedio para suavizar la imagen, conservando sus tres canales de color.
 
 La función utiliza una convolución separable que divide el desenfoque en dos pasos: horizontal y vertical.
 
-****Reserva de memoria:****
+**Reserva de memoria:**
 
 ```c
-
 unsigned char** input_rows =
-
-    (unsigned char**)malloc(height * sizeof(unsigned char*));
-
+    (unsigned char**)malloc(height * sizeof(unsigned char*));
 unsigned char** output_rows =
-
-    (unsigned char**)malloc(height * sizeof(unsigned char*));
-
+    (unsigned char**)malloc(height * sizeof(unsigned char*));
 unsigned char** temp_rows =
-
-    (unsigned char**)malloc(height * sizeof(unsigned char*));
-
+    (unsigned char**)malloc(height * sizeof(unsigned char*));
 ```
 
 Después, reserva memoria para cada fila, considerando el padding.
 
-****Proceso:****
+**Proceso:**
 
 1. Leer la imagen y reservar los arreglos de filas.
 
@@ -291,24 +243,20 @@ El tamaño de la ventana se controla mediante `kernel_size`, cuyo valor determin
 
 La implementación tiene una complejidad temporal aproximada de:
 
-\[
-
+$$
 O(W \times H \times K)
-
-\]
+$$
 
 Donde `W` es el ancho, `H` la altura y `K` el tamaño de la ventana del filtro.
 
 ## 9. Desenfoque en escala de grises — `blur_bn`
 <img width="1400" height="591" alt="blur_bn" src="https://github.com/user-attachments/assets/80879bae-cf20-4273-be6e-0dfc0aac955f" />
 
+*Figura 7. Desenfoque en escala de grises (`kernel_size` = 101).*
 
+**Descripción:** aplica el mismo principio de desenfoque separable, pero primero convierte la imagen a escala de grises.
 
-*Figura 7. Desenfoque en escala de grises. kernerl=101*
-
-****Descripción:**** aplica el mismo principio de desenfoque separable, pero primero convierte la imagen a escala de grises.
-
-****Proceso:****
+**Proceso:**
 
 1. Leer la imagen y reservar los arreglos de filas.
 
@@ -329,29 +277,22 @@ Esta implementación reduce el número de operaciones por canal durante el desen
 ## 10. Detección de bordes en X — `bordes_x`
 <img width="1400" height="591" alt="bordes_x" src="https://github.com/user-attachments/assets/bf8d1cdb-c52d-4004-bc57-9470fd696a2c" />
 
-
-
 *Figura 8. Detección de bordes en X.*
 
-****Descripción:**** identifica cambios de intensidad entre píxeles ubicados horizontalmente, resaltando principalmente los bordes verticales.
+**Descripción:** identifica cambios de intensidad entre píxeles ubicados horizontalmente, resaltando principalmente los bordes verticales.
 
 Para procesar la imagen se reservan dos arreglos:
 
 ```c
-
 unsigned char* arr_in_bn =
-
-    (unsigned char*)malloc(total_pixeles * sizeof(unsigned char));
-
+    (unsigned char*)malloc(total_pixeles * sizeof(unsigned char));
 unsigned char* arr_out =
-
-    (unsigned char*)malloc(total_pixeles * sizeof(unsigned char));
-
+    (unsigned char*)malloc(total_pixeles * sizeof(unsigned char));
 ```
 
 El primero almacena la imagen en escala de grises y el segundo los resultados de la detección de bordes.
 
-****Proceso:****
+**Proceso:**
 
 1. Leer y convertir los píxeles a escala de grises.
 
@@ -370,24 +311,20 @@ El primero almacena la imagen en escala de grises y el segundo los resultados de
 La operación utilizada es:
 
 ```c
-
 int diferencia = abs(derecha - izquierda) / 2;
-
 ```
 
 ## 11. Detección de bordes en Y — `bordes_y`
 
 <img width="1400" height="591" alt="bordes_y" src="https://github.com/user-attachments/assets/246ac523-b410-40e6-822d-ce13a50ba105" />
 
-
-
 *Figura 9. Detección de bordes en Y.*
 
-****Descripción:**** detecta cambios de intensidad en dirección vertical, resaltando principalmente los bordes horizontales.
+**Descripción:** detecta cambios de intensidad en dirección vertical, resaltando principalmente los bordes horizontales.
 
 Utiliza dos arreglos dinámicos: uno para la imagen en escala de grises y otro para los resultados.
 
-****Proceso:****
+**Proceso:**
 
 1. Leer la imagen y convertirla a escala de grises.
 
@@ -408,9 +345,7 @@ Utiliza dos arreglos dinámicos: uno para la imagen en escala de grises y otro p
 La operación es:
 
 ```c
-
 int diferencia = abs(abajo - arriba) / 2;
-
 ```
 
 ## 12. Registro de operaciones
@@ -422,10 +357,7 @@ El registro incluye el nombre de la función, la imagen procesada y el número d
 El archivo se abre en modo de adición:
 
 ```c
-
 FILE *outputLog = fopen("output_log.txt", "a");
-
 ```
 
 Esto permite conservar los registros de distintas transformaciones sin sobrescribir los anteriores.
-
