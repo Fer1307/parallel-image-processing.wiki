@@ -1,6 +1,6 @@
 **Procesamiento paralelo de imágenes BMP**
 
-- [Inicio](Home)
+- [Home](Home)
 - [Equipo Origin](Equipo)
 - [Transformaciones](Transformaciones)
 - [Paralelización](Paralelizacion)
