@@ -2,7 +2,7 @@
 
 En este apartado se presentan los resultados obtenidos durante las dos etapas del proyecto de procesamiento de imágenes BMP utilizando OpenMP. Se comparan los tiempos de ejecución secuencial y paralela en tres equipos con diferentes características de hardware.
 
-El objetivo es evaluar la mejora de rendimiento al distribuir el procesamiento entre varios hilos, utilizando métricas como el tiempo de ejecución, la aceleración (*speedup*) y la eficiencia.
+El objetivo es evaluar la mejora de rendimiento al distribuir el procesamiento entre varios hilos, utilizando métricas como el tiempo de ejecución.
 
 ## Metodología
 
