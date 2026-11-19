@@ -11,32 +11,6 @@ Para evaluar el rendimiento se ejecutaron las transformaciones de imágenes BMP 
 - **Secuencial:** las imágenes se procesan una después de otra, sin distribuir el trabajo entre varios hilos.
 - **Paralela:** las imágenes se distribuyen entre diferentes hilos mediante OpenMP.
 
-Para comparar los resultados se utilizaron las siguientes métricas:
-
-**Speedup (aceleración):**
-
-\[
-S = \frac{T_s}{T_p}
-\]
-
-Donde:
-
-- \(T_s\): tiempo de ejecución secuencial.
-- \(T_p\): tiempo de ejecución paralela.
-
-**Eficiencia por hilo:**
-
-\[
-E = \frac{S}{N}\times100
-\]
-
-Donde \(N\) representa el número de hilos utilizados.
-
-**Tiempo ahorrado:**
-
-\[
-T_a = T_s-T_p
-\]
 
 ## Equipos utilizados
 
