@@ -9,8 +9,8 @@ Tecnológico de Monterrey, Campus Puebla · Ingeniería en Robótica y Sistemas 
 
 | Integrante | GitHub |
 |---|---|---|
-| Luis Fernando Salazar Hernández (Fer) | [@Fer1307](https://github.com/Fer1307) | 
-| Magdaleno Pérez Olmos (Magda) | @Magdaprzo | 
+| Luis Fernando Salazar Hernández | [@Fer1307](https://github.com/Fer1307) | 
+| Magdaleno Pérez Olmos | @Magdaprzo | 
 | Fátima Valeria Huerta Cabrera | @Fatima2302 |  
 
 ## Participación en el benchmark
