@@ -110,28 +110,7 @@ Estos resultados muestran que el equipo con el menor tiempo de ejecución no nec
 
 ---
 
-## Comparación entre ambas etapas
-
-| Característica | Etapa 1 | Etapa 2 |
-|---|---|---|
-| Transformaciones | 4 | 8 |
-| Tipo de operaciones | Inversiones horizontales y verticales | Inversiones, desenfoques y detección de bordes |
-| Hilos | 4 | 8 (deducidos) |
-| Mayor speedup | 2.75x (Ultra 9) | 4.42x (Ultra 7) |
-| Mayor eficiencia | 68.72% (Ultra 9) | 55.21% (Ultra 7) |
-| Menor tiempo paralelo | 95.546 s (Ultra 9) | 101.149 s (Ultra 9) |
-
-### Análisis comparativo
-
-Durante la primera etapa, los tres equipos presentaron eficiencias superiores al 59%, utilizando cuatro hilos para procesar las imágenes.
-
-En la segunda etapa se incorporaron cuatro transformaciones adicionales y los resultados corresponden a ocho hilos. El mayor speedup aumentó de 2.75 a 4.42 veces, aunque la eficiencia máxima disminuyó de 68.72% a 55.21%.
-
-En ambas etapas, el Intel Core Ultra 9 obtuvo el menor tiempo de ejecución paralela.
-
-Sin embargo, en la segunda etapa el Intel Core Ultra 7 presentó la mayor aceleración y eficiencia.
-
-Es importante considerar que ambas etapas tienen diferentes cantidades de operaciones e hilos, por lo que los tiempos absolutos no representan una comparación directa de la eficiencia de los mismos cálculos.
+comparación directa de la eficiencia de los mismos cálculos.
 
 ## Conclusión
 
