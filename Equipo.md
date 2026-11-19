@@ -31,5 +31,5 @@ Los tiempos de ejecución, la aceleración y la eficiencia se presentan en la p�
 | Memoria RAM | 16 GB DDR5 | 24 GB DDR5 | 32 GB |
 | Gráficos (GPU) | NVIDIA RTX 5050 Laptop + Intel UHD | NVIDIA RTX 4060 Laptop + Intel Arc | NVIDIA GeForce RTX 5070 Ti |
 | Almacenamiento | 512gb| 1TB| 1 TB NVMe |
-| Sistema operativo | Windows 11 | Windows 11 | Ubuntu 26.04 (dual boot con Windows 11) |
+| Sistema operativo | Windows 11 | Windows 11 | Ubuntu 26.04 |
 
