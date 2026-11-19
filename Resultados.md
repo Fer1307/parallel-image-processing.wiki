@@ -1,4 +1,4 @@
-![alt](url)# Resultados y benchmark
+# Resultados y benchmark
 
 En este apartado se presentan los resultados obtenidos durante las dos etapas del proyecto de procesamiento de imágenes BMP utilizando OpenMP. Se comparan los tiempos de ejecución secuencial y paralela en tres equipos con diferentes características de hardware.
 
