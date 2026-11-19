@@ -8,9 +8,16 @@ El objetivo es evaluar la mejora de rendimiento al distribuir el procesamiento e
 
 Para evaluar el rendimiento se ejecutaron las transformaciones de imágenes BMP en dos versiones:
 
-- **Secuencial:** las imágenes se procesan una después de otra, sin distribuir el trabajo entre varios hilos.
-- **Paralela:** las imágenes se distribuyen entre diferentes hilos mediante OpenMP.
+- **Secuencial:** las imágenes se procesan una después de otra y, para cada imagen, las transformaciones se ejecutan una tras otra en un solo hilo.
+- **Paralela:** las transformaciones de cada imagen se reparten entre varios hilos mediante `sections` de OpenMP, de modo que cada hilo ejecuta una transformación distinta al mismo tiempo. El detalle de cada etapa se describe en la página [Paralelización](Paralelizacion).
 
+Ambas versiones se ejecutan dentro del mismo programa y se miden con `omp_get_wtime()`. A partir de esos tiempos se calculan:
+
+$$
+\text{Speedup} = \frac{T_{\text{secuencial}}}{T_{\text{paralelo}}}
+\qquad
+\text{Eficiencia} = \frac{\text{Speedup}}{\text{Número de hilos}} \times 100\%
+$$
 
 ## Equipos utilizados
 
@@ -83,7 +90,9 @@ En la segunda etapa se amplió el programa incorporando cuatro nuevas funciones,
 
 Esta etapa incorpora operaciones de desenfoque y detección de bordes, que requieren cálculos adicionales sobre los píxeles vecinos.
 
-La evaluación se realizó comparando nuevamente las versiones secuencial y paralela. Los valores de eficiencia reportados corresponden a una ejecución con **8 hilos**.
+La evaluación se realizó comparando nuevamente las versiones secuencial y paralela. Los valores de eficiencia reportados corresponden a una ejecución con **8 hilos**, uno por transformación.
+
+Las funciones de desenfoque se ejecutaron con `kernel_size = 101`, es decir, cada píxel se promedia con 101 vecinos en el paso horizontal y con 101 en el vertical. Este valor determina en gran medida el tiempo total de la etapa, por lo que debe mantenerse para reproducir los resultados.
 
 ### Resultados de la Etapa 2
 
@@ -100,8 +109,6 @@ La evaluación se realizó comparando nuevamente las versiones secuencial y para
   <img src="https://github.com/user-attachments/assets/10b8cfd5-61b1-4d50-b669-16b7345b2163" width="1000" alt="Benchmark Etapa 2">
 </p>
 
-
-
 ### Análisis de la Etapa 2
 
 Al incorporar las ocho transformaciones, los tres equipos continuaron presentando una mejora en sus tiempos de ejecución mediante OpenMP.
@@ -114,15 +121,24 @@ Finalmente, el Intel Core i5 registró el mayor tiempo paralelo, con 467.289 seg
 
 Estos resultados muestran que el equipo con el menor tiempo de ejecución no necesariamente presenta la mayor eficiencia de paralelización.
 
+### Diferencia entre equipos en la ejecución secuencial
+
+En la Etapa 2, la ejecución secuencial del Core Ultra 9 (358.620 s) fue aproximadamente **3.4 veces más rápida** que la del Core Ultra 7 (1236.329 s) y **3 veces más rápida** que la del Core i5 (1094.542 s). En la Etapa 1, en cambio, los tres equipos registraron tiempos secuenciales muy similares (257–275 s).
+
+Una diferencia de este tamaño no se explica solo por la frecuencia del procesador. Los factores más probables son:
+
+- **Sistema operativo:** el Core Ultra 9 ejecutó las pruebas en Ubuntu 26.04, mientras que los otros dos equipos usaron Windows 11. El programa lee y escribe los archivos byte por byte con `fgetc()` y `fputc()`, y el costo de estas operaciones de E/S depende de la implementación de la biblioteca de C y del sistema de archivos de cada sistema operativo.
+- **Compilador y opciones de compilación:** si los equipos usaron compiladores distintos o compilaron sin optimización (`-O2`), el tiempo de las funciones de desenfoque, que concentran la mayor parte del cálculo, puede variar considerablemente.
+- **Almacenamiento:** las 160 imágenes generadas ocupan alrededor de 35 GB, por lo que la velocidad de escritura del disco influye directamente en el tiempo total.
+
+Para atribuir la diferencia a un factor específico sería necesario repetir las pruebas con el mismo sistema operativo y las mismas opciones de compilación en los tres equipos.
 
 ## Conclusión
 
 Los resultados obtenidos muestran que el uso de OpenMP permitió reducir los tiempos de procesamiento en los tres equipos durante ambas etapas del proyecto.
 
-En la primera etapa se implementaron cuatro transformaciones utilizando cuatro hilos, mientras que en la segunda se amplió el procesamiento a ocho funciones.
+En la primera etapa se implementaron cuatro transformaciones utilizando cuatro hilos, mientras que en la segunda se amplió el procesamiento a ocho funciones utilizando ocho hilos.
 
 El Intel Core Ultra 9 presentó los menores tiempos de ejecución paralela en ambas etapas. Por otro lado, el Intel Core Ultra 7 alcanzó el mayor speedup y eficiencia durante la segunda etapa.
 
 En general, los resultados permiten observar que el rendimiento de una implementación paralela depende tanto de las características del hardware como de la cantidad de hilos y el tipo de operaciones realizadas.
-
-
