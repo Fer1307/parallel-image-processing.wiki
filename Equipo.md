@@ -15,7 +15,7 @@ Tecnológico de Monterrey, Campus Puebla · Ingeniería en Robótica y Sistemas 
 
 ## Participación en el benchmark
 
-Cada integrante ejecutó las pruebas de procesamiento de imágenes BMP en su propio equipo para comparar el rendimiento de las implementaciones secuencial y paralela
+Cada integrante ejecutó las pruebas de procesamiento de imágenes BMP en su propio equipo para comparar el rendimiento de las implementaciones secuencial y paralela.
 
 Los tiempos de ejecución, la aceleración y la eficiencia se presentan en la página [Resultados](Resultados).
 
