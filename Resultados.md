@@ -93,7 +93,7 @@ La evaluación se realizó comparando nuevamente las versiones secuencial y para
 | Tiempo paralelo (s) | 101.149 | 279.916 | 467.289 |
 | Speedup | 3.55x | 4.42x | 2.34x |
 | Eficiencia por hilo | 44.32% | 55.21% | 29.28% |
-| Hilos (deducidos) | 8 | 8 | 8 |
+| Hilos  | 8 | 8 | 8 |
 | Tiempo ahorrado (s) | 257.471 | 956.413 | 627.253 |
 
 <p align="center">
