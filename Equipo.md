@@ -30,6 +30,6 @@ Los tiempos de ejecución, la aceleración y la eficiencia se presentan en la p�
 | Frecuencia de reloj | Base 2.40 GHz / Turbo hasta 4.60 GHz | Base 3.80 GHz / Turbo hasta 4.80 GHz | Hasta 5.40 GHz |
 | Memoria RAM | 16 GB DDR5 | 24 GB DDR5 | 32 GB |
 | Gráficos (GPU) | NVIDIA RTX 5050 Laptop + Intel UHD | NVIDIA RTX 4060 Laptop + Intel Arc | NVIDIA GeForce RTX 5070 Ti |
-| Almacenamiento | No especificado | No especificado | 1 TB NVMe |
+| Almacenamiento | 512gb| 1TB| 1 TB NVMe |
 | Sistema operativo | Windows 11 | Windows 11 | Ubuntu 26.04 (dual boot con Windows 11) |
-| Compilador utilizado | MinGW-w64 GCC con -fopenmp | MinGW-w64 GCC con -fopenmp | Por confirmar |
+
