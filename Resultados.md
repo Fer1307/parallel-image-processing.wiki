@@ -116,8 +116,6 @@ Estos resultados muestran que el equipo con el menor tiempo de ejecución no nec
 
 ---
 
-comparación directa de la eficiencia de los mismos cálculos.
-
 ## Conclusión
 
 Los resultados obtenidos muestran que el uso de OpenMP permitió reducir los tiempos de procesamiento en los tres equipos durante ambas etapas del proyecto.
