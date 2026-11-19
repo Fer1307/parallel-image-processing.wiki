@@ -343,6 +343,11 @@ Utiliza dos arreglos dinámicos: uno para la imagen en escala de grises y otro p
 8. Liberar la memoria utilizada.
 
 La operación es:
+
+```c
+int diferencia = abs(abajo - arriba) / 2;
+```
+
 ### Ubicación de los píxeles vecinos
 
 Las imágenes se almacenan en un **arreglo unidimensional**, fila tras fila. La posición de un píxel en la fila `i` y la columna `x` se calcula con:
@@ -391,9 +396,6 @@ A los píxeles de los extremos se les asigna el valor cero.
 
 El formato BMP almacena las filas de abajo hacia arriba: la fila 0 del archivo corresponde a la parte inferior de la imagen. Por lo tanto, en el código, el vecino llamado `arriba` es en realidad el vecino inferior en la imagen visible, y viceversa. Esto no modifica el resultado, ya que se utiliza el valor absoluto de la diferencia, que es el mismo en ambos sentidos.
 
-```c
-int diferencia = abs(abajo - arriba) / 2;
-```
 
 ## 12. Registro de operaciones
 
