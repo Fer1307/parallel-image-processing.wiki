@@ -95,7 +95,9 @@ La evaluación se realizó comparando nuevamente las versiones secuencial y para
 | Eficiencia por hilo | 44.32% | 55.21% | 29.28% |
 | Hilos (deducidos) | 8 | 8 | 8 |
 | Tiempo ahorrado (s) | 257.471 | 956.413 | 627.253 |
-<img width="4183" height="1117" alt="etapa2" src="https://github.com/user-attachments/assets/2f0b3755-3aec-44ed-a969-0de6c20d6041" />
+<img width="4183
+<img width="4183" height="1117" alt="etapa2" src="https://github.com/user-attachments/assets/3f58277d-287e-4d67-bb9d-604e5e83618f" />
+" height="1117" alt="etapa2" src="https://github.com/user-attachments/assets/2f0b3755-3aec-44ed-a969-0de6c20d6041" />
 
 ### Análisis de la Etapa 2
 
