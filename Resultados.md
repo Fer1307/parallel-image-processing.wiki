@@ -97,8 +97,10 @@ La evaluación se realizó comparando nuevamente las versiones secuencial y para
 | Tiempo ahorrado (s) | 257.471 | 956.413 | 627.253 |
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/2f0b3755-3aec-44ed-a969-0de6c20d6041" width="500" alt="Benchmark Etapa 2">
+  <img src="https://github.com/user-attachments/assets/10b8cfd5-61b1-4d50-b669-16b7345b2163" width="500" alt="Benchmark Etapa 2">
 </p>
+
+
 
 ### Análisis de la Etapa 2
 
