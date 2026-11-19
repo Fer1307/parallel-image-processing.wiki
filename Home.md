@@ -12,5 +12,5 @@ Wiki del desarrollo de una interfaz gráfica que procesa hasta **10 imágenes de
 | 1 | `inv_ver_bn` | Inversión vertical a escala de grises |
 | 2 | `blur_color` | Desenfoque a color con kernel definido  |
 | 2 | `blur_bn` | Desenfoque a escala de grises con kernel definido  |
-| 2 | Bordes en X | Detección de bordes, derivada parcial respecto a x |
-| 2 | Bordes en Y | Detección de bordes, derivada parcial respecto a y  |
+| 2 | `bordes_x` | Detección de bordes, derivada parcial respecto a x |
+| 2 | `bordes_y` | Detección de bordes, derivada parcial respecto a y  |
