@@ -5,4 +5,5 @@
 - [Transformaciones](Transformaciones)
 - [Paralelización](Paralelizacion)
 - [Resultados](Resultados)
+- [Interfaz](Interfaz)
 - [Conclusiones](Conclusiones)
