@@ -28,7 +28,7 @@ El proyecto se organizó utilizando los siguientes archivos:
 <p align="center">
   <img src="https://github.com/user-attachments/assets/d2b01c0b-4032-45f7-a352-629ea0bc8dd4" width="900" alt="Diseño de la interfaz en Qt Designer">
 </p>
-<img width="2122" height="1408" alt="interfaz" src="https://github.com/user-attachments/assets/d2b01c0b-4032-45f7-a352-629ea0bc8dd4" />
+
 
 <span>Figura 1. Interfaz gráfica desarrollada para la selección, procesamiento y visualización de imágenes BMP.</span></em></p><p><strong><span></span></strong></p><!--EndFragment-->
 </body>
