@@ -26,8 +26,10 @@ El proyecto se organizó utilizando los siguientes archivos:
 
 <h2><span>7. Resultado de la implementación</span></h2><p><span>La integración de Qt Designer, Python y C con OpenMP permitió desarrollar una interfaz gráfica para controlar el procesamiento de imágenes BMP sin modificar las funciones originales de transformación.</span></p><p><span>Esta separación facilita la organización del proyecto, ya que </span><strong><span>Qt Designer se utiliza para el diseño visual, Python para la interacción con el usuario y C con OpenMP para realizar el procesamiento de imágenes</span></strong><span>.</span></p><h3><span>Captura de la interfaz</span></h3><p><em>
 <p align="center">
-  <img src="URL_DE_TU_IMAGEN" width="900" alt="Diseño de la interfaz en Qt Designer">
+  <img src="https://github.com/user-attachments/assets/d2b01c0b-4032-45f7-a352-629ea0bc8dd4" width="900" alt="Diseño de la interfaz en Qt Designer">
 </p>
+<img width="2122" height="1408" alt="interfaz" src="https://github.com/user-attachments/assets/d2b01c0b-4032-45f7-a352-629ea0bc8dd4" />
+
 <span>Figura 1. Interfaz gráfica desarrollada para la selección, procesamiento y visualización de imágenes BMP.</span></em></p><p><strong><span></span></strong></p><!--EndFragment-->
 </body>
 </html>
