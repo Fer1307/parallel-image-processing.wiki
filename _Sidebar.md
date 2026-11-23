@@ -6,5 +6,5 @@
 - [Paralelización](Paralelizacion)
 - [Resultados](Resultados)
 - [Interfaz](Interfaz)
-- [Video Demostrativo](Video Demostrativo)
+- [Video](Video Demostrativo)
 - [Conclusiones](Conclusiones)
