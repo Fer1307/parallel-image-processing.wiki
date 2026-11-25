@@ -9,5 +9,7 @@ También se muestra el seguimiento del procesamiento mediante la barra de progre
 **Video del funcionamiento de BMP Parallel Studio:**
 
 [[Ver video demostrativo](https://github.com/Fer1307/parallel-image-processing/wiki/URL_DEL_VIDEO)](URL_DEL_VIDEO)
+https://youtu.be/ZGBTXY2JWo8
+
 
 El video permite observar cómo se integraron el diseño gráfico, la programación en Python y el procesamiento de imágenes en C con OpenMP dentro de una misma aplicación.
