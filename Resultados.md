@@ -197,29 +197,18 @@ Una diferencia negativa indica que el tiempo registrado en la Etapa 3 fue menor,
 | Core i5 | 2.34x | 1.699x |
 
 ### Análisis comparativo
+Para comparar el rendimiento entre la Etapa 2 y la Etapa 3, se mantuvieron las mismas condiciones de procesamiento: las mismas imágenes BMP, las ocho transformaciones, el mismo tamaño de kernel y una configuración de 8 hilos. La principal diferencia entre ambas etapas fue la incorporación de la interfaz gráfica desarrollada con Python y PyQt5.
 
-Al comparar los tiempos paralelos registrados, se observa que el **Intel Core Ultra 9** presentó un tiempo menor en la Etapa 3, pasando de 101.149 a 90.396 segundos, lo que representa una reducción de 10.753 segundos.
+Al comparar los tiempos paralelos, el Intel Core Ultra 9 presentó una reducción de 101.149 a 90.396 segundos, equivalente a una mejora aproximada del 10.63 %.
 
-En cambio, el **Intel Core Ultra 7** registró un aumento de 279.916 a 380.346 segundos, mientras que el **Intel Core i5** presentó una diferencia menor, pasando de 467.289 a 471.268 segundos.
+Por otro lado, el Intel Core Ultra 7 registró un aumento de 279.916 a 380.346 segundos, mientras que el Intel Core i5 presentó una diferencia menor, pasando de 467.289 a 471.268 segundos.
 
-Respecto al speedup, los tres equipos presentaron valores inferiores en la Etapa 3 en comparación con la Etapa 2.
+Respecto al speedup, los tres equipos obtuvieron valores inferiores en la Etapa 3. El Core Ultra 9 pasó de 3.55x a 1.97x, el Core Ultra 7 de 4.42x a 2.23x y el Core i5 de 2.34x a 1.70x.
 
-Sin embargo, estos cambios no pueden atribuirse únicamente a la incorporación de la interfaz gráfica, ya que también pueden intervenir diferencias en el kernel utilizado, el número y tamaño de las imágenes, las condiciones de ejecución y otros factores relacionados con el hardware.
+Estos resultados muestran que, aun manteniendo los mismos parámetros de procesamiento, los tiempos de ejecución pueden variar entre pruebas. Aunque la incorporación de la interfaz fue el principal cambio entre etapas, no es posible afirmar que sea la única causa de estas diferencias, ya que también pueden influir la carga del sistema, el uso de memoria y otros procesos ejecutándose en segundo plano.
 
-Por ello, aunque se pueden comparar los resultados registrados, estas mediciones no permiten determinar de manera aislada el impacto de la interfaz sobre el tiempo de procesamiento.
-
-Para evaluar específicamente ese impacto sería necesario ejecutar ambas implementaciones utilizando exactamente las mismas imágenes, transformaciones, kernel, número de hilos y condiciones de prueba.
+En general, la ejecución paralela continuó siendo más rápida que la secuencial en los tres equipos, y la integración de la interfaz permitió controlar las transformaciones y visualizar sus resultados de manera más sencilla.
 
 ---
 
-## Conclusión de la Etapa 3
 
-La incorporación de la interfaz gráfica permitió controlar las ocho transformaciones de imágenes BMP desde una aplicación desarrollada con Qt Designer y Python, manteniendo el procesamiento de imágenes en C con OpenMP.
-
-Los resultados mostraron que la ejecución paralela continuó ofreciendo menores tiempos que la secuencial en los tres equipos evaluados.
-
-El Intel Core Ultra 9 presentó el menor tiempo paralelo, mientras que el Intel Core Ultra 7 consiguió el mayor speedup y la mayor eficiencia.
-
-Además, la interfaz facilitó la selección de imágenes, transformaciones, tamaño del kernel, número de hilos y modo de ejecución, así como el seguimiento del procesamiento y la visualización de las imágenes generadas.
-
-Finalmente, la comparación entre las Etapas 2 y 3 permitió identificar diferencias en los tiempos registrados, aunque se requiere mantener condiciones equivalentes para determinar si estas variaciones están relacionadas directamente con la integración de la interfaz.
