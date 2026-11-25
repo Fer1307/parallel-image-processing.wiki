@@ -109,44 +109,6 @@ Las funciones de desenfoque se ejecutaron con `kernel_size = 101`, es decir, cad
   <img src="https://github.com/user-attachments/assets/10b8cfd5-61b1-4d50-b669-16b7345b2163" width="1000" alt="Benchmark Etapa 2">
 </p>
 
-### Análisis de la Etapa 2
-
-Al incorporar las ocho transformaciones, los tres equipos continuaron presentando una mejora en sus tiempos de ejecución mediante OpenMP.
-
-El Intel Core Ultra 9 obtuvo el menor tiempo paralelo, con 101.149 segundos, frente a 358.620 segundos de ejecución secuencial. Alcanzó un speedup de 3.55 veces y una eficiencia de 44.32%.
-
-El Intel Core Ultra 7 presentó el mayor speedup, con 4.42 veces, y la eficiencia más alta, de 55.21%. Aunque su tiempo paralelo fue mayor que el del Ultra 9, obtuvo el mejor aprovechamiento relativo de los hilos.
-
-Finalmente, el Intel Core i5 registró el mayor tiempo paralelo, con 467.289 segundos, un speedup de 2.34 veces y una eficiencia de 29.28%.
-
-Estos resultados muestran que el equipo con el menor tiempo de ejecución no necesariamente presenta la mayor eficiencia de paralelización.
-
-### Diferencia entre equipos en la ejecución secuencial
-
-En la Etapa 2, la ejecución secuencial del Core Ultra 9 (358.620 s) fue aproximadamente **3.4 veces más rápida** que la del Core Ultra 7 (1236.329 s) y **3 veces más rápida** que la del Core i5 (1094.542 s). En la Etapa 1, en cambio, los tres equipos registraron tiempos secuenciales muy similares (257–275 s).
-
-Una diferencia de este tamaño no se explica solo por la frecuencia del procesador. Los factores más probables son:
-
-- **Sistema operativo:** el Core Ultra 9 ejecutó las pruebas en Ubuntu 26.04, mientras que los otros dos equipos usaron Windows 11. El programa lee y escribe los archivos byte por byte con `fgetc()` y `fputc()`, y el costo de estas operaciones de E/S depende de la implementación de la biblioteca de C y del sistema de archivos de cada sistema operativo.
-- **Compilador y opciones de compilación:** si los equipos usaron compiladores distintos o compilaron sin optimización (`-O2`), el tiempo de las funciones de desenfoque, que concentran la mayor parte del cálculo, puede variar considerablemente.
-- **Almacenamiento:** las 160 imágenes generadas ocupan alrededor de 35 GB, por lo que la velocidad de escritura del disco influye directamente en el tiempo total.
-
-Para atribuir la diferencia a un factor específico sería necesario repetir las pruebas con el mismo sistema operativo y las mismas opciones de compilación en los tres equipos.
-<html>
-<body>
-<!--StartFragment--><h2><span>Etapa 3. Benchmark con interfaz gráfica</span></h2><h3><span>Metodología</span></h3><p><span>En esta tercera etapa se integró una interfaz gráfica desarrollada con Qt Designer y Python, desde la cual se controló el procesamiento de imágenes BMP mediante las funciones implementadas en C con OpenMP.</span></p><p><span>Se utilizaron las ocho transformaciones disponibles, con un kernel de 101 para las operaciones de desenfoque y una configuración de 8 hilos para la ejecución paralela.</span></p><p><span>Se seleccionó la opción </span><strong><span>Ambas</span></strong><span>, que permite ejecutar las versiones secuencial y paralela sobre las mismas imágenes y obtener los tiempos necesarios para calcular el speedup y la eficiencia.</span></p><h3><span>Resultados de la Etapa 3</span></h3>
-Métrica | Core Ultra 9 | Core Ultra 7 | Core i5
--- | -- | -- | --
-Tiempo secuencial (s) | 178.081 | 849.846 | 800.464
-Tiempo paralelo (s) | 90.396 | 380.346 | 471.268
-Speedup | 1.970× | 2.234× | 1.699×
-Eficiencia (%) | 24.625 % | 27.930 % | 21.232 %
-Hilos | 8 | 8 | 8
-Tiempo ahorrado (s) | 87.685 | 469.500 | 329.196
-
-<p><strong><span>[Insertar gráfica comparativa de tiempos paralelos de las Etapas 2 y 3]</span></strong></p><h3><span>Análisis comparativo</span></h3><p><span>Al comparar los tiempos paralelos registrados, se observa que el Intel Core Ultra 9 presentó un tiempo menor en la Etapa 3, pasando de 101.149 a 90.396 segundos.</span></p><p><span>En cambio, el Intel Core Ultra 7 registró un aumento de 279.916 a 380.346 segundos, mientras que el Core i5 presentó una diferencia menor, pasando de 467.289 a 471.268 segundos.</span></p><p><span>Sin embargo, estas diferencias no pueden atribuirse únicamente a la incorporación de la interfaz gráfica, ya que también pueden intervenir factores como el tamaño y número de imágenes procesadas, el kernel utilizado y las condiciones de ejecución de cada equipo.</span></p><p><span>Por lo tanto, la comparación permite observar las diferencias entre los resultados registrados, pero no representa por sí sola una medición aislada del costo de utilizar la interfaz.</span></p><h3><span>Conclusión</span></h3><p><span>La tercera etapa permitió integrar las funciones de procesamiento en una aplicación gráfica que facilita la selección de imágenes, transformaciones y parámetros de ejecución.</span></p><p><span>Los resultados demostraron que el procesamiento paralelo continuó ofreciendo menores tiempos que el secuencial en los tres equipos.</span></p><p><span>Además, la incorporación de la interfaz facilitó la visualización de los resultados y el seguimiento de la ejecución, sin necesidad de modificar directamente el código para seleccionar las opciones de procesamiento.</span></p><!--EndFragment-->
-</body>
-</html>
 
 ## Etapa 3. Benchmark con interfaz gráfica
 
@@ -252,13 +214,3 @@ El Intel Core Ultra 9 presentó el menor tiempo paralelo, mientras que el Intel 
 Además, la interfaz facilitó la selección de imágenes, transformaciones, tamaño del kernel, número de hilos y modo de ejecución, así como el seguimiento del procesamiento y la visualización de las imágenes generadas.
 
 Finalmente, la comparación entre las Etapas 2 y 3 permitió identificar diferencias en los tiempos registrados, aunque se requiere mantener condiciones equivalentes para determinar si estas variaciones están relacionadas directamente con la integración de la interfaz.
-
-## Conclusión
-
-Los resultados obtenidos muestran que el uso de OpenMP permitió reducir los tiempos de procesamiento en los tres equipos durante ambas etapas del proyecto.
-
-En la primera etapa se implementaron cuatro transformaciones utilizando cuatro hilos, mientras que en la segunda se amplió el procesamiento a ocho funciones utilizando ocho hilos.
-
-El Intel Core Ultra 9 presentó los menores tiempos de ejecución paralela en ambas etapas. Por otro lado, el Intel Core Ultra 7 alcanzó el mayor speedup y eficiencia durante la segunda etapa.
-
-En general, los resultados permiten observar que el rendimiento de una implementación paralela depende tanto de las características del hardware como de la cantidad de hilos y el tipo de operaciones realizadas.
