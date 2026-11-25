@@ -142,7 +142,7 @@ Las métricas se calcularon mediante las siguientes fórmulas:
 La siguiente gráfica presenta los tiempos de procesamiento secuencial y paralelo obtenidos en los tres equipos durante la tercera etapa.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/d6da882e-0095-4ffc-b4bf-f1c2349919fe" width="1000" alt="Benchmark Etapa 2">
+  <img src="https://github.com/user-attachments/assets/7d1cca7c-08f2-407b-b926-c1817054b063" width="1000" alt="Benchmark Etapa 2">
 </p>
 
 
@@ -181,8 +181,9 @@ El objetivo fue observar las diferencias en los tiempos de ejecución y en el re
 Una diferencia negativa indica que el tiempo registrado en la Etapa 3 fue menor, mientras que una diferencia positiva indica un aumento.
 
 ### Gráfica comparativa: con interfaz y sin interfaz
+
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/7d1cca7c-08f2-407b-b926-c1817054b063" width="1000" alt="Benchmark Etapa 2">
+  <img src="https://github.com/user-attachments/assets/d6da882e-0095-4ffc-b4bf-f1c2349919fe" width="1000" alt="Benchmark Etapa 2">
 </p>
 
 
