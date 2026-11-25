@@ -6,7 +6,7 @@ Durante la demostración se presenta la carga de imágenes BMP, la selección de
 
 También se muestra el seguimiento del procesamiento mediante la barra de progreso, la visualización de los tiempos obtenidos y la consulta de las imágenes transformadas. La interfaz permite seleccionar una imagen de la lista y visualizar sus resultados.
 
-**Video del funcionamiento de BMP Parallel Studio:**
+**Video del funcionamiento :**
 
 
 https://youtu.be/ZGBTXY2JWo8
