@@ -8,7 +8,7 @@ También se muestra el seguimiento del procesamiento mediante la barra de progre
 
 **Video del funcionamiento de BMP Parallel Studio:**
 
-(URL_DEL_VIDEO)
+
 https://youtu.be/ZGBTXY2JWo8
 
 
