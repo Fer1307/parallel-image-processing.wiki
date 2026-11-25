@@ -132,7 +132,21 @@ Una diferencia de este tamaño no se explica solo por la frecuencia del procesad
 - **Almacenamiento:** las 160 imágenes generadas ocupan alrededor de 35 GB, por lo que la velocidad de escritura del disco influye directamente en el tiempo total.
 
 Para atribuir la diferencia a un factor específico sería necesario repetir las pruebas con el mismo sistema operativo y las mismas opciones de compilación en los tres equipos.
+<html>
+<body>
+<!--StartFragment--><h2><span>Etapa 3. Benchmark con interfaz gráfica</span></h2><h3><span>Metodología</span></h3><p><span>En esta tercera etapa se integró una interfaz gráfica desarrollada con Qt Designer y Python, desde la cual se controló el procesamiento de imágenes BMP mediante las funciones implementadas en C con OpenMP.</span></p><p><span>Se utilizaron las ocho transformaciones disponibles, con un kernel de 101 para las operaciones de desenfoque y una configuración de 8 hilos para la ejecución paralela.</span></p><p><span>Se seleccionó la opción </span><strong><span>Ambas</span></strong><span>, que permite ejecutar las versiones secuencial y paralela sobre las mismas imágenes y obtener los tiempos necesarios para calcular el speedup y la eficiencia.</span></p><h3><span>Resultados de la Etapa 3</span></h3>
+Métrica | Core Ultra 9 | Core Ultra 7 | Core i5
+-- | -- | -- | --
+Tiempo secuencial (s) | 178.081 | 849.846 | 800.464
+Tiempo paralelo (s) | 90.396 | 380.346 | 471.268
+Speedup | 1.970× | 2.234× | 1.699×
+Eficiencia (%) | 24.625 % | 27.930 % | 21.232 %
+Hilos | 8 | 8 | 8
+Tiempo ahorrado (s) | 87.685 | 469.500 | 329.196
 
+<p><strong><span>[Insertar gráfica comparativa de tiempos paralelos de las Etapas 2 y 3]</span></strong></p><h3><span>Análisis comparativo</span></h3><p><span>Al comparar los tiempos paralelos registrados, se observa que el Intel Core Ultra 9 presentó un tiempo menor en la Etapa 3, pasando de 101.149 a 90.396 segundos.</span></p><p><span>En cambio, el Intel Core Ultra 7 registró un aumento de 279.916 a 380.346 segundos, mientras que el Core i5 presentó una diferencia menor, pasando de 467.289 a 471.268 segundos.</span></p><p><span>Sin embargo, estas diferencias no pueden atribuirse únicamente a la incorporación de la interfaz gráfica, ya que también pueden intervenir factores como el tamaño y número de imágenes procesadas, el kernel utilizado y las condiciones de ejecución de cada equipo.</span></p><p><span>Por lo tanto, la comparación permite observar las diferencias entre los resultados registrados, pero no representa por sí sola una medición aislada del costo de utilizar la interfaz.</span></p><h3><span>Conclusión</span></h3><p><span>La tercera etapa permitió integrar las funciones de procesamiento en una aplicación gráfica que facilita la selección de imágenes, transformaciones y parámetros de ejecución.</span></p><p><span>Los resultados demostraron que el procesamiento paralelo continuó ofreciendo menores tiempos que el secuencial en los tres equipos.</span></p><p><span>Además, la incorporación de la interfaz facilitó la visualización de los resultados y el seguimiento de la ejecución, sin necesidad de modificar directamente el código para seleccionar las opciones de procesamiento.</span></p><!--EndFragment-->
+</body>
+</html>
 ## Conclusión
 
 Los resultados obtenidos muestran que el uso de OpenMP permitió reducir los tiempos de procesamiento en los tres equipos durante ambas etapas del proyecto.
