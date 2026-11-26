@@ -73,7 +73,7 @@ En esta primera etapa, el Intel Core Ultra 9 presentó el mejor rendimiento para
 
 ---
 
-## Etapa 2. Procesamiento de ocho transformaciones
+### Etapa 2. Procesamiento de ocho transformaciones
 
 En la segunda etapa se amplió el programa incorporando cuatro nuevas funciones, hasta alcanzar un total de ocho transformaciones.
 
