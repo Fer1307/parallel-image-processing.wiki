@@ -108,7 +108,7 @@ Las funciones de desenfoque se ejecutaron con `kernel_size = 101`, es decir, cad
 <p align="center">
   <img src="https://github.com/user-attachments/assets/10b8cfd5-61b1-4d50-b669-16b7345b2163" width="1000" alt="Benchmark Etapa 2">
 </p>
-### Análisis de resultados de la Etapa 2
+## Análisis de resultados de la Etapa 2
 
 En esta segunda etapa se observó una reducción en los tiempos de ejecución al utilizar OpenMP en los tres equipos, incluso con la incorporación de las funciones de desenfoque y detección de bordes.
 
