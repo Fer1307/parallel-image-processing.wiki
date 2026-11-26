@@ -108,7 +108,13 @@ Las funciones de desenfoque se ejecutaron con `kernel_size = 101`, es decir, cad
 <p align="center">
   <img src="https://github.com/user-attachments/assets/10b8cfd5-61b1-4d50-b669-16b7345b2163" width="1000" alt="Benchmark Etapa 2">
 </p>
+### Análisis de resultados de la Etapa 2
 
+En esta segunda etapa se observó una reducción en los tiempos de ejecución al utilizar OpenMP en los tres equipos, incluso con la incorporación de las funciones de desenfoque y detección de bordes.
+
+El **Intel Core Ultra 9** obtuvo el menor tiempo paralelo, con 101.149 segundos. Sin embargo, el **Intel Core Ultra 7** presentó el mayor speedup, alcanzando 4.42x y una eficiencia del 55.21 %. Por su parte, el **Intel Core i5** obtuvo un speedup de 2.34x.
+
+Estos resultados muestran que la paralelización de las ocho transformaciones permitió mejorar el rendimiento respecto a la ejecución secuencial, aunque la aceleración fue diferente en cada procesador. Además, las operaciones de desenfoque representaron una carga importante de procesamiento debido al tamaño del kernel utilizado.
 
 ## Etapa 3. Benchmark con interfaz gráfica
 
